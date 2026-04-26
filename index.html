@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head href="https://www.howtocode.xyz/pg-gridv2.css" rel="stylesheet" type="text/css">
+  >
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A little question for you 💌</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff0f5;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(200, 80, 120, 0.12);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .desc {
+      font-size: 15px;
+      color: #888;
+      margin-bottom: 2.5rem;
+    }
+
+    #btn-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    #yes-btn {
+      font-size: 16px;
+      padding: 12px 32px;
+      border-radius: 14px;
+      border: 1.5px solid #e57fa0;
+      background: #fff0f5;
+      color: #c0436e;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s, font-size 0.3s, padding 0.3s;
+      font-weight: 600;
+    }
+
+    #yes-btn:hover { transform: scale(1.05); }
+
+    #no-btn {
+      font-size: 16px;
+      padding: 12px 32px;
+      border-radius: 14px;
+      border: 1px solid #ddd;
+      background: white;
+      color: #aaa;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+
+    #tease-msg {
+      margin-top: 1.5rem;
+      font-size: 13px;
+      color: #bbb;
+      min-height: 20px;
+    }
+
+    /* Yes screen */
+    #yes-screen { display: none; }
+
+    .big-emoji { font-size: 64px; margin-bottom: 1rem; }
+
+    #yes-screen h2 {
+      font-size: 26px;
+      font-weight: 600;
+      color: #c0436e;
+      margin-bottom: 0.75rem;
+    }
+
+    #yes-screen p {
+      font-size: 16px;
+      color: #888;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- Main Question Screen -->
+    <div id="main-screen">
+      <p class="subtitle">a little question for you...</p>
+      <h1>would you love me? 💌</h1>
+      <p class="desc">be honest... your answer matters</p>
+
+      <div id="btn-area">
+        <button id="yes-btn" onclick="handleYes()">yes 💕</button>
+        <button id="no-btn" onclick="handleNo()">no</button>
+      </div>
+
+      <p id="tease-msg"></p>
+    </div>
+
+    <!-- Yes Screen -->
+    <div id="yes-screen">
+      <div class="big-emoji">🥰</div>
+      <h2>Samantha Laspuna Love MEeee!</h2>
+      <p>thank you for loving me 💕<br>you made my day!</p>
+    </div>
+
+  </div>
+
+  <script>
+    let noCount = 0;
+
+    const teases = [
+      "are you sure? think again...",
+      "really?? the yes button is growing for a reason 👀",
+      "okay... but it keeps getting bigger just saying",
+      "you're breaking my heart a little 💔",
+      "last chance before yes takes over everything...",
+      "fine fine fine... but look at that yes button tho",
+      "you absolute menace 😂",
+      "i'm not crying you're crying",
+      "the yes button is basically a billboard now",
+      "okay i give up... or do i?"
+    ];
+
+    function handleNo() {
+      noCount++;
+
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const msg = document.getElementById('tease-msg');
+
+      // Yes button grows bigger each click
+      const newFontSize = 16 + noCount * 5;
+      const newPadV = 12 + noCount * 4;
+      const newPadH = 32 + noCount * 8;
+      yesBtn.style.fontSize = newFontSize + 'px';
+      yesBtn.style.padding = newPadV + 'px ' + newPadH + 'px';
+
+      // No button slowly shrinks and fades
+      if (noCount >= 3) {
+        const shrink = Math.max(16 - noCount * 2, 7);
+        const fade = Math.max(1 - noCount * 0.12, 0.2);
+        noBtn.style.fontSize = shrink + 'px';
+        noBtn.style.opacity = fade;
+        noBtn.style.padding = '6px 12px';
+      }
+
+      // Show tease message
+      msg.textContent = teases[Math.min(noCount - 1, teases.length - 1)];
+    }
+
+    function handleYes() {
+      document.getElementById('main-screen').style.display = 'none';
+      document.getElementById('yes-screen').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
